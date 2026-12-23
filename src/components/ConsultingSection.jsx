@@ -12,11 +12,11 @@ export function ConsultingSection({ onNavigate, reducedMotion }) {
   return (
     <section
       id="consulting"
-      className="relative py-24 sm:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Formal Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -34,9 +34,9 @@ export function ConsultingSection({ onNavigate, reducedMotion }) {
         </div>
 
         {/* Clean 2-Column Executive Consulting Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
-          {/* Left 5 Cols: 4 Consulting Practice Selectors */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-12 sm:mb-16">
+          {/* Left 5 Cols: 4 Consulting Practice Selectors (Compact 2x2 Grid on Mobile, Vertical Stack on Desktop) */}
+          <div className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
             {CONSULTING_SERVICES.map((item, idx) => {
               const Icon = ICONS[idx % ICONS.length]
               const isSelected = item.id === active.id
@@ -45,24 +45,24 @@ export function ConsultingSection({ onNavigate, reducedMotion }) {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveId(item.id)}
-                  className={`text-left p-5 rounded-2xl transition-all cursor-pointer flex items-start gap-4 ${
+                  className={`text-left p-3.5 sm:p-5 rounded-2xl transition-all cursor-pointer flex flex-col sm:flex-row items-start gap-2.5 sm:gap-4 ${
                     isSelected
                       ? 'bg-slate-900 text-white dark:bg-white/[0.08] shadow-lg dark:shadow-none'
                       : 'bg-slate-50 dark:bg-white/[0.02] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${
                       isSelected
                         ? 'bg-sky-500/20 dark:bg-cyan-400/20 text-sky-300 dark:text-cyan-300'
                         : 'bg-white dark:bg-white/[0.06] text-slate-600 dark:text-slate-400'
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
                     <div
-                      className={`text-[11px] font-semibold tracking-wider uppercase ${
+                      className={`text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase ${
                         isSelected
                           ? 'text-sky-300 dark:text-cyan-400'
                           : 'text-slate-400 dark:text-slate-500'
@@ -70,7 +70,7 @@ export function ConsultingSection({ onNavigate, reducedMotion }) {
                     >
                       {item.category}
                     </div>
-                    <div className="font-display text-base font-semibold mt-0.5 leading-snug">
+                    <div className="font-display text-xs sm:text-base font-semibold mt-0.5 leading-snug">
                       {item.title}
                     </div>
                   </div>
@@ -85,7 +85,7 @@ export function ConsultingSection({ onNavigate, reducedMotion }) {
             initial={reducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-[#0B0F17] p-7 sm:p-10 flex flex-col justify-between"
+            className="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-[#0B0F17] p-5 sm:p-8 lg:p-10 flex flex-col justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-900/10 dark:border-white/10">

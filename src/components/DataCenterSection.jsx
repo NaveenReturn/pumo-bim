@@ -28,11 +28,11 @@ export function DataCenterSection({ reducedMotion }) {
   return (
     <section
       id="datacenter"
-      className="relative py-24 sm:py-28 bg-[#F4F6FA] dark:bg-[#05070B] border-t border-slate-900/8 dark:border-white/8 overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#F4F6FA] dark:bg-[#05070B] border-t border-slate-900/8 dark:border-white/8 overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Formal Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -60,8 +60,8 @@ export function DataCenterSection({ reducedMotion }) {
         </div>
 
         {/* Clean Discipline Layer Controls & Color-Coded MEP Legend ABOVE the 360° Viewport */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4 mb-4 sm:mb-5">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-1 px-1 pb-1 sm:pb-0">
             {DC_LAYERS.map((layer) => {
               const isActive = layer.id === activeLayer
               return (
@@ -69,7 +69,7 @@ export function DataCenterSection({ reducedMotion }) {
                   key={layer.id}
                   type="button"
                   onClick={() => setActiveLayer(layer.id)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`shrink-0 px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     isActive
                       ? 'bg-slate-900 text-white dark:bg-cyan-400 dark:text-[#05080F] font-semibold'
                       : 'bg-white dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
@@ -81,7 +81,7 @@ export function DataCenterSection({ reducedMotion }) {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3.5 sm:gap-x-4 gap-y-1.5 sm:gap-y-2">
             {PIPE_LEGEND.map((item) => (
               <div key={item.label} className="flex items-center gap-1.5">
                 <span
@@ -97,7 +97,7 @@ export function DataCenterSection({ reducedMotion }) {
         </div>
 
         {/* Full-Width Unobstructed 360° 3D Google Data Center Viewport */}
-        <div className="relative w-full h-[460px] sm:h-[560px] lg:h-[620px] rounded-2xl overflow-hidden bg-[#EEF2F7] dark:bg-[#05070B] shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:shadow-none">
+        <div className="relative w-full h-[340px] sm:h-[520px] lg:h-[620px] rounded-2xl overflow-hidden bg-[#EEF2F7] dark:bg-[#05070B] shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:shadow-none">
           <DataCenterCanvas
             activeLayer={activeLayer}
             autoRotate={autoRotate}
@@ -106,27 +106,30 @@ export function DataCenterSection({ reducedMotion }) {
         </div>
 
         {/* Clean Executive Engineering Brief & Tier-IV Telemetry Strip BELOW the 3D Stage */}
-        <div className="mt-8 rounded-2xl bg-white dark:bg-[#0B0F17] p-6 sm:p-8 shadow-[0_8px_28px_rgba(15,23,42,0.04)] dark:shadow-none">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-900/10 dark:border-white/10">
-            <div className="flex items-start gap-3.5 max-w-3xl">
-              <div className="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-cyan-400/12 flex items-center justify-center shrink-0 mt-0.5">
-                <Server className="w-5 h-5 text-sky-600 dark:text-cyan-400" />
+        <div className="mt-6 sm:mt-8 rounded-2xl bg-white dark:bg-[#0B0F17] p-5 sm:p-8 shadow-[0_8px_28px_rgba(15,23,42,0.04)] dark:shadow-none">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-900/10 dark:border-white/10">
+            <div className="flex items-start gap-3 sm:gap-3.5 max-w-3xl">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-500/10 dark:bg-cyan-400/12 flex items-center justify-center shrink-0 mt-0.5">
+                <Server className="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 dark:text-cyan-400" />
               </div>
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-400">
                   Active Inspection Layer · {currentLayer.label}
                 </div>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {currentLayer.summary}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-            {DC_TELEMETRY.map((item) => (
-              <div key={item.label}>
-                <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="pt-5 sm:pt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+            {DC_TELEMETRY.map((item, idx) => (
+              <div
+                key={item.label}
+                className={idx === DC_TELEMETRY.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
+              >
+                <div className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {item.label}
                 </div>
                 <div className="font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white mt-1">

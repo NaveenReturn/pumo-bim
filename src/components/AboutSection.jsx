@@ -75,47 +75,46 @@ export function AboutSection({ reducedMotion }) {
     <section
       id="about"
       ref={sectionRef}
-      className="relative bg-[#F8FAFC] dark:bg-[#05070B] transition-colors duration-300"
-      style={{ minHeight: '300vh' }}
+      className="relative min-h-[240vh] lg:min-h-[300vh] bg-[#F8FAFC] dark:bg-[#05070B] transition-colors duration-300"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
-        <div className="relative z-10 max-w-7xl mx-auto w-full h-full px-5 sm:px-8 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex items-center">
+        <div className="relative z-10 max-w-7xl mx-auto w-full h-full px-4 sm:px-8 pt-16 pb-4 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center content-center">
           {/* Left Column: Clean Borderless Editorial Narrative */}
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-4">
+            <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-2 sm:mb-4">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
               Building Transformation
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold tracking-[-0.028em] leading-[1.06] text-slate-900 dark:text-white">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.9rem] font-semibold tracking-[-0.028em] leading-[1.06] text-slate-900 dark:text-white">
               Beyond Architecture.
               <span className="block text-sky-600 dark:text-cyan-400">Inside Engineering.</span>
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+            <p className="hidden sm:block mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-light">
               A landmark building is only as intelligent as the systems operating within its frame.
               Coordinated BIM and MEP engineering unite disconnected trade drawings into a single,
               clash-free digital asset before construction begins.
             </p>
 
             {/* Clean Borderless Stage Progression Block */}
-            <div className="mt-8 pt-6 border-t border-slate-900/10 dark:border-white/10">
-              <div className="flex items-center justify-between gap-3 mb-2">
-                <span className="font-mono-tech text-[11px] tracking-[0.18em] text-sky-700 dark:text-cyan-300 uppercase">
+            <div className="mt-3 pt-3 sm:mt-8 sm:pt-6 border-t border-slate-900/10 dark:border-white/10">
+              <div className="flex items-center justify-between gap-2 sm:gap-3 mb-1 sm:mb-2">
+                <span className="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] text-sky-700 dark:text-cyan-300 uppercase truncate">
                   STAGE {current.step} / 05 — {current.tag}
                 </span>
-                <span className="font-mono-tech text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="font-mono-tech text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
                   {progressPct}%
                 </span>
               </div>
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+              <h3 className="font-display text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white">
                 {current.title}
               </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-light">
+              <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-light line-clamp-2 sm:line-clamp-none">
                 {current.body}
               </p>
 
-              <div className="mt-5 grid grid-cols-5 gap-2">
+              <div className="mt-3 sm:mt-5 grid grid-cols-5 gap-1.5 sm:gap-2">
                 {TRANSFORMATION_STAGES.map((st, idx) => (
                   <div key={st.step} className="space-y-1.5">
                     <div
@@ -141,11 +140,11 @@ export function AboutSection({ reducedMotion }) {
           </div>
 
           {/* Right Column: Seamless Frameless 3D Viewport */}
-          <div className="lg:col-span-7 relative h-[46vh] sm:h-[56vh] lg:h-[78vh] rounded-2xl overflow-hidden bg-[#EEF2F7] dark:bg-[#060910]">
+          <div className="lg:col-span-7 relative h-[36vh] min-h-[230px] sm:h-[44vh] lg:h-[78vh] rounded-2xl overflow-hidden bg-[#EEF2F7] dark:bg-[#060910]">
             <AboutCanvas progressRef={progressRef} forceReducedMotion={reducedMotion} />
 
-            <div className="absolute top-4 left-4 pointer-events-none px-3 py-1 rounded-full bg-white/80 dark:bg-black/55 backdrop-blur-md">
-              <span className="font-mono-tech text-[10px] tracking-[0.18em] text-slate-800 dark:text-slate-200 uppercase">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 pointer-events-none px-2.5 sm:px-3 py-1 rounded-full bg-white/80 dark:bg-black/55 backdrop-blur-md">
+              <span className="font-mono-tech text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.18em] text-slate-800 dark:text-slate-200 uppercase">
                 HOSPITAL BIM · {current.tag}
               </span>
             </div>

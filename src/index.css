@@ -146,6 +146,20 @@ html.light .glass-panel-strong {
   position: relative;
 }
 
+/* Mobile-friendly hidden scrollbars for horizontal pill/tab strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 7px;

@@ -18,11 +18,11 @@ export function MEPServicesSection({ reducedMotion }) {
   return (
     <section
       id="mep-services"
-      className="relative py-24 sm:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Editorial Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -74,22 +74,22 @@ export function MEPServicesSection({ reducedMotion }) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060910]/90 via-[#060910]/20 to-transparent" />
 
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-[11px] font-medium tracking-wide uppercase text-white">
-                      <Icon className="w-3.5 h-3.5" style={{ color: suite.darkAccent }} />
+                  <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+                    <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-[10px] sm:text-[11px] font-medium tracking-wide uppercase text-white">
+                      <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5" style={{ color: suite.darkAccent }} />
                       {suite.discipline}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md font-mono-tech text-[10px] text-slate-200">
+                    <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md font-mono-tech text-[9px] sm:text-[10px] text-slate-200">
                       {suite.kpi}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
+                  <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 sm:right-5 flex items-end justify-between gap-4">
                     <div>
-                      <div className="font-mono-tech text-[10px] tracking-widest uppercase text-slate-300">
+                      <div className="font-mono-tech text-[9px] sm:text-[10px] tracking-widest uppercase text-slate-300">
                         {suite.standard}
                       </div>
-                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mt-0.5">
+                      <h3 className="font-display text-lg sm:text-2xl font-semibold text-white mt-0.5 leading-snug">
                         {suite.headline}
                       </h3>
                     </div>
@@ -97,7 +97,7 @@ export function MEPServicesSection({ reducedMotion }) {
                 </div>
 
                 {/* Clean Borderless Specification Body */}
-                <div className="p-6 sm:p-7 space-y-5">
+                <div className="p-5 sm:p-7 space-y-4 sm:space-y-5">
                   <div className="flex flex-wrap gap-2">
                     {suite.includedServices.map((name) => (
                       <span
@@ -135,7 +135,7 @@ export function MEPServicesSection({ reducedMotion }) {
           {MEP_DELIVERABLES.map((del) => (
             <div
               key={del.code}
-              className="rounded-2xl bg-white dark:bg-[#0B0F17] p-7 sm:p-8 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:shadow-none flex flex-col justify-between"
+              className="rounded-2xl bg-white dark:bg-[#0B0F17] p-5 sm:p-8 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:shadow-none flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-3">

@@ -24,8 +24,12 @@ export function CalloutProjector({ callouts, itemRefs }) {
         continue
       }
 
-      const x = (vec.x * 0.5 + 0.5) * size.width
-      const y = (-vec.y * 0.5 + 0.5) * size.height
+      const rawX = (vec.x * 0.5 + 0.5) * size.width
+      const rawY = (-vec.y * 0.5 + 0.5) * size.height
+      const padX = size.width < 640 ? 14 : 24
+      const maxX = Math.max(padX, size.width - (size.width < 640 ? 155 : 210))
+      const x = Math.min(Math.max(rawX, padX), maxX)
+      const y = Math.min(Math.max(rawY, 80), size.height - 80)
       el.style.opacity = '1'
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-12px, -50%)`
     }
@@ -56,16 +60,16 @@ export function CalloutOverlay({ callouts, itemRefs, accent = '#00E5FF', visible
             }}
           />
           <div
-            className="glass-panel-strong px-3 py-1.5 rounded border"
+            className="glass-panel-strong px-2 py-1 sm:px-3 sm:py-1.5 rounded border max-w-[150px] sm:max-w-none"
             style={{ borderColor: `${displayAccent}55` }}
           >
             <div
-              className="font-mono-tech text-[10px] font-semibold tracking-wider uppercase"
+              className="font-mono-tech text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase truncate"
               style={{ color: displayAccent }}
             >
               {c.label || c.tag}
             </div>
-            <div className="font-mono-tech text-[9px] text-slate-600 dark:text-slate-300 tracking-wide">
+            <div className="font-mono-tech text-[8px] sm:text-[9px] text-slate-600 dark:text-slate-300 tracking-wide truncate">
               {c.detail || c.sub}
             </div>
           </div>

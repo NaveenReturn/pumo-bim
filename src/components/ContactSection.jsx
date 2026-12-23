@@ -36,15 +36,15 @@ export function ContactSection({ reducedMotion }) {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 bg-[#EEF2F7] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#EEF2F7] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
     >
       <div className="absolute inset-0 z-0 opacity-70 dark:opacity-60">
         <ContactCanvas forceReducedMotion={reducedMotion} />
       </div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#EEF2F7]/96 via-[#EEF2F7]/88 to-[#EEF2F7]/68 dark:from-[#05070B] dark:via-[#05070B]/88 dark:to-[#05070B]/65 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-4">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -104,7 +104,7 @@ export function ContactSection({ reducedMotion }) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="glass-panel-strong rounded-2xl p-6 sm:p-9">
+            <div className="glass-panel-strong rounded-2xl p-5 sm:p-9">
               {submitted ? (
                 <div className="py-10 text-center space-y-4">
                   <div className="w-14 h-14 rounded-full bg-sky-500/15 dark:bg-cyan-400/15 flex items-center justify-center mx-auto">
@@ -169,7 +169,7 @@ export function ContactSection({ reducedMotion }) {
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Elena Vance, PE"
-                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
                       />
                     </div>
 
@@ -188,7 +188,7 @@ export function ContactSection({ reducedMotion }) {
                         value={form.email}
                         onChange={handleChange}
                         placeholder="elena@meridian-arch.com"
-                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
                       />
                     </div>
                   </div>
@@ -208,7 +208,7 @@ export function ContactSection({ reducedMotion }) {
                         value={form.phone}
                         onChange={handleChange}
                         placeholder="+44 7700 900142"
-                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
                       />
                     </div>
 
@@ -227,7 +227,7 @@ export function ContactSection({ reducedMotion }) {
                         value={form.company}
                         onChange={handleChange}
                         placeholder="Meridian Architects LLP"
-                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
+                        className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
                       />
                     </div>
                   </div>
@@ -244,7 +244,7 @@ export function ContactSection({ reducedMotion }) {
                       name="projectType"
                       value={form.projectType}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-[#0E1524] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-[#0E1524] text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all"
                     >
                       {PROJECT_TYPES.map((pt) => (
                         <option key={pt} value={pt}>
@@ -269,7 +269,7 @@ export function ContactSection({ reducedMotion }) {
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Describe gross floor area, target LOD (300/400/500), required MEP disciplines, and milestone dates..."
-                      className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-lg bg-slate-100/80 dark:bg-white/[0.05] text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 dark:focus:ring-cyan-400/40 transition-all resize-none"
                     />
                   </div>
 

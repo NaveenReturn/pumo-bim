@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { BIMTowerModel } from './BIMTowerModel'
 import { StudioLighting } from './StudioLighting'
+import { ResponsiveCamera } from './ResponsiveCamera'
 import { useInViewElement, useReducedMotionPref, WebGLGuard } from './WebGLGuard'
 import { useTheme } from '../../context/ThemeContext'
 
@@ -96,6 +97,7 @@ function AboutTransformationRig({ progressRef, reducedMotion, isDark }) {
 
   return (
     <>
+      <ResponsiveCamera baseFov={40} maxPortraitFov={52} />
       <StudioLighting showGrid gridY={0.01} intensity={1.18} isDark={isDark} />
       <Suspense fallback={null}>
         <BIMTowerModel

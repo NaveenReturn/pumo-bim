@@ -44,10 +44,10 @@ export function WhyChooseUsSection({ reducedMotion }) {
     <section
       id="why-us"
       ref={ref}
-      className="relative py-24 sm:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 sm:mb-16">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -88,13 +88,13 @@ export function WhyChooseUsSection({ reducedMotion }) {
         </div>
 
         {/* Clean Borderless Swiss Architectural Metrics Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
           {WHY_CHOOSE_METRICS.map((metric, idx) => {
             const Icon = METRIC_ICONS[idx % METRIC_ICONS.length]
             return (
               <div
                 key={metric.id}
-                className="rounded-2xl bg-white dark:bg-[#0B0F17] p-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:shadow-none flex flex-col justify-between"
+                className="rounded-2xl bg-white dark:bg-[#0B0F17] p-5 sm:p-6 shadow-[0_8px_24px_rgba(15,23,42,0.04)] dark:shadow-none flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">

@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { BIMTowerModel } from './BIMTowerModel'
 import { StudioLighting } from './StudioLighting'
+import { ResponsiveCamera } from './ResponsiveCamera'
 import { useInViewElement, useReducedMotionPref, WebGLGuard } from './WebGLGuard'
 import { useTheme } from '../../context/ThemeContext'
 
@@ -75,6 +76,7 @@ function HeroCommercialRig({ reducedMotion, isCompact, isDark }) {
   return (
     <>
       <CameraFrustumOffset isCompact={isCompact} />
+      <ResponsiveCamera baseFov={38} maxPortraitFov={48} allowVerticalTouchScroll />
       <StudioLighting showGrid={false} intensity={1.22} isDark={isDark} />
 
       <Suspense fallback={<LoadingSilhouette />}>
@@ -131,7 +133,7 @@ export function HeroCanvas({ forceReducedMotion = false }) {
       >
         <Canvas
           shadows="percentage"
-          dpr={[1, 1.5]}
+          dpr={isCompact ? [1, 1.25] : [1, 1.5]}
           frameloop={inView ? 'always' : 'never'}
           camera={{ position: [21.5, 14.2, 26.5], fov: 38, near: 0.2, far: 180 }}
           gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}

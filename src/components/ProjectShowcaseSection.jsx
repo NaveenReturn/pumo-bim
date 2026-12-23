@@ -130,11 +130,11 @@ export function ProjectShowcaseSection({ reducedMotion }) {
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Clean Formal Header (No Section Count) */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -145,13 +145,13 @@ export function ProjectShowcaseSection({ reducedMotion }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-1 px-1 pb-1 sm:pb-0">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all cursor-pointer ${
                   category === cat
                     ? 'bg-slate-900 text-white dark:bg-cyan-400 dark:text-[#05080F]'
                     : 'bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white'
@@ -164,14 +164,14 @@ export function ProjectShowcaseSection({ reducedMotion }) {
         </div>
 
         {/* INTERACTIVE 360° ROTATABLE 3D BIM & MEP PORTFOLIO STAGE */}
-        <div className="mb-14 rounded-2xl bg-slate-50 dark:bg-[#0B0F17] p-5 sm:p-7 shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-none">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div className="mb-10 sm:mb-14 rounded-2xl bg-slate-50 dark:bg-[#0B0F17] p-4 sm:p-7 shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-none">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 mb-4 sm:mb-5">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-sky-700 dark:text-cyan-400">
                 <RotateCw className="w-3.5 h-3.5" />
                 Interactive 360° BIM &amp; MEP Inspector
               </div>
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white mt-1">
+              <h3 className="font-display text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white mt-1">
                 {currentShowcase.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
@@ -180,7 +180,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
             </div>
 
             {/* 360° Model Selector */}
-            <div className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-white/[0.04] p-1 rounded-full">
+            <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 bg-white dark:bg-white/[0.04] p-1 rounded-full">
               {SHOWCASE_MODELS.map((m) => {
                 const Icon = m.icon
                 const active = activeModel === m.id
@@ -189,7 +189,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
                     key={m.id}
                     type="button"
                     onClick={() => setActiveModel(m.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                       active
                         ? 'bg-slate-900 text-white dark:bg-cyan-400 dark:text-[#05080F]'
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
@@ -208,7 +208,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
             initialLayer="showcase"
             fallbackImage={currentShowcase.fallback}
             forceReducedMotion={reducedMotion}
-            className="h-[420px] sm:h-[520px]"
+            className="h-[320px] sm:h-[460px] lg:h-[520px]"
           />
         </div>
 
@@ -337,17 +337,27 @@ export function ProjectShowcaseSection({ reducedMotion }) {
               className="rounded-2xl bg-white dark:bg-[#0B101A] max-w-4xl w-full overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto"
             >
               {/* Modal Top Bar: Switch between 360° 3D BIM & MEP and Photography */}
-              <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-900/10 dark:border-white/10">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-400">
-                    {selectedProject.type} · {selectedProject.location}
-                  </span>
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
-                    {selectedProject.name}
-                  </h3>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-900/10 dark:border-white/10">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-400 block truncate">
+                      {selectedProject.type} · {selectedProject.location}
+                    </span>
+                    <h3 className="font-display text-lg sm:text-2xl font-semibold text-slate-900 dark:text-white leading-snug">
+                      {selectedProject.name}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    className="sm:hidden w-9 h-9 rounded-full bg-slate-100 dark:bg-white/[0.08] flex items-center justify-center text-slate-800 dark:text-white shrink-0 cursor-pointer"
+                    aria-label="Close project details"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between sm:justify-end gap-2">
                   <div className="flex items-center bg-slate-100 dark:bg-white/[0.06] p-1 rounded-full">
                     <button
                       type="button"
@@ -378,7 +388,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/[0.08] flex items-center justify-center text-slate-800 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 cursor-pointer transition-colors"
+                    className="hidden sm:flex w-9 h-9 rounded-full bg-slate-100 dark:bg-white/[0.08] items-center justify-center text-slate-800 dark:text-white hover:bg-slate-900 hover:text-white dark:hover:bg-cyan-400 dark:hover:text-slate-950 cursor-pointer transition-colors"
                     aria-label="Close project details"
                   >
                     <X className="w-4 h-4" />
@@ -387,7 +397,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
               </div>
 
               {/* Visual Stage: Live 360° 3D Orbit Viewer OR High-Res Architectural Photo */}
-              <div className="p-5 sm:p-6 pb-0">
+              <div className="p-4 sm:p-6 pb-0">
                 {modalTab === '3d' ? (
                   <OrbitBIMViewer
                     buildingType={getModelTypeForProject(selectedProject)}
@@ -395,7 +405,7 @@ export function ProjectShowcaseSection({ reducedMotion }) {
                     fallbackImage={selectedProject.image}
                     forceReducedMotion={reducedMotion}
                     eager
-                    className="h-[380px] sm:h-[440px]"
+                    className="h-[260px] sm:h-[400px] lg:h-[440px]"
                   />
                 ) : (
                   <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#060910]">
@@ -408,31 +418,31 @@ export function ProjectShowcaseSection({ reducedMotion }) {
                 )}
               </div>
 
-              <div className="p-6 sm:p-8 space-y-6">
-                <div className="grid grid-cols-3 gap-4 pb-5 border-b border-slate-900/10 dark:border-white/10">
+              <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-4 pb-4 sm:pb-5 border-b border-slate-900/10 dark:border-white/10">
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Clashes Resolved
                     </div>
-                    <div className="font-display text-xl font-semibold text-sky-700 dark:text-cyan-300 mt-0.5">
+                    <div className="font-display text-base sm:text-xl font-semibold text-sky-700 dark:text-cyan-300 mt-0.5">
                       {selectedProject.stats.clashesResolved}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Maturity
                     </div>
-                    <div className="font-display text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
+                    <div className="font-display text-base sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5">
                       {selectedProject.stats.lod}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div className="text-[10px] sm:text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Scale
                     </div>
-                    <div className="font-display text-xl font-semibold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1.5">
-                      <Maximize2 className="w-4 h-4 text-sky-600 dark:text-cyan-400" />
-                      {selectedProject.area}
+                    <div className="font-display text-base sm:text-xl font-semibold text-slate-900 dark:text-white mt-0.5 flex items-center gap-1 sm:gap-1.5">
+                      <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-600 dark:text-cyan-400 shrink-0" />
+                      <span className="truncate">{selectedProject.area}</span>
                     </div>
                   </div>
                 </div>

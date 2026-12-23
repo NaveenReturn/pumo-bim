@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { BIMTowerModel } from './BIMTowerModel'
 import { StudioLighting } from './StudioLighting'
+import { ResponsiveCamera } from './ResponsiveCamera'
 import { CalloutOverlay, CalloutProjector } from './ProjectedCallouts'
 import { useInViewElement, useReducedMotionPref, WebGLGuard } from './WebGLGuard'
 import { useTheme } from '../../context/ThemeContext'
@@ -267,6 +268,7 @@ function InteractiveBIMRig({
 
   return (
     <>
+      <ResponsiveCamera baseFov={38} maxPortraitFov={66} />
       <StudioLighting showGrid gridY={0.01} intensity={1.2} isDark={isDark} />
 
       <Suspense fallback={null}>

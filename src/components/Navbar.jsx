@@ -87,7 +87,7 @@ export function Navbar({ onNavigate, reducedMotion, onToggleMotion }) {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-4 sm:pt-5 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-3 sm:pt-5 flex items-center justify-between gap-3 sm:gap-4">
         {/* Left: Clean Frameless Brand Monolith */}
         <div
           className={`pointer-events-auto transition-all duration-300 rounded-full ${
@@ -206,24 +206,30 @@ export function Navbar({ onNavigate, reducedMotion, onToggleMotion }) {
 
       {/* Mobile Floating Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden pointer-events-auto mx-5 mt-3 rounded-2xl bg-white/95 dark:bg-[#0A0E16]/95 backdrop-blur-2xl shadow-2xl p-6 space-y-4">
-          <div className="flex flex-col space-y-2">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={(e) => handleLink(e, item.href, item.id)}
-                className="text-sm font-medium tracking-[0.12em] uppercase text-slate-800 dark:text-slate-200 hover:text-sky-600 dark:hover:text-cyan-300 py-1.5"
-              >
-                {item.label}
-              </a>
-            ))}
+        <div className="lg:hidden pointer-events-auto mx-4 sm:mx-5 mt-2.5 rounded-2xl bg-white/95 dark:bg-[#0A0E16]/95 backdrop-blur-2xl shadow-2xl p-5 space-y-3.5 max-h-[calc(100dvh-5.5rem)] overflow-y-auto">
+          <div className="flex flex-col space-y-1">
+            {[...NAV_ITEMS, { id: 'datacenter', label: '360° Data Center', href: '#datacenter' }].map(
+              (item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleLink(e, item.href, item.id)}
+                  className={`text-sm font-medium tracking-[0.12em] uppercase py-2 px-2 rounded-lg transition-colors ${
+                    activeId === item.id
+                      ? 'text-sky-700 dark:text-cyan-300 bg-sky-500/8 dark:bg-cyan-400/10'
+                      : 'text-slate-800 dark:text-slate-200 hover:text-sky-600 dark:hover:text-cyan-300'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            )}
           </div>
-          <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between">
+          <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={onToggleMotion}
-              className="text-xs font-mono-tech uppercase tracking-wider text-slate-600 dark:text-slate-400"
+              className="text-xs font-mono-tech uppercase tracking-wider text-slate-600 dark:text-slate-400 py-1"
             >
               {reducedMotion ? 'Motion: Low' : '3D Motion: On'}
             </button>

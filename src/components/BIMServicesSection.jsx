@@ -23,11 +23,11 @@ export function BIMServicesSection({ reducedMotion }) {
   return (
     <section
       id="bim-services"
-      className="relative py-24 sm:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-white dark:bg-[#070A10] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Clean Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -44,7 +44,7 @@ export function BIMServicesSection({ reducedMotion }) {
         </div>
 
         {/* Clean Borderless Horizontal Pillar Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-10 border-b border-slate-900/10 dark:border-white/10 pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-8 sm:mb-10 border-b border-slate-900/10 dark:border-white/10 pb-5 sm:pb-6">
           {BIM_PILLARS.map((pillar, idx) => {
             const selected = idx === pillarIdx
             return (
@@ -52,29 +52,29 @@ export function BIMServicesSection({ reducedMotion }) {
                 key={pillar.id}
                 type="button"
                 onClick={() => selectPillar(idx)}
-                className={`text-left p-4 rounded-xl transition-all cursor-pointer ${
+                className={`text-left p-3 sm:p-4 rounded-xl transition-all cursor-pointer ${
                   selected
                     ? 'bg-slate-900 text-white dark:bg-white/[0.08] dark:text-white shadow-md dark:shadow-none'
                     : 'bg-slate-50 dark:bg-white/[0.02] text-slate-700 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between gap-1 mb-1 sm:mb-1.5">
                   <span
-                    className={`font-mono-tech text-[10px] tracking-[0.18em] uppercase ${
+                    className={`font-mono-tech text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] uppercase truncate ${
                       selected ? 'text-sky-300 dark:text-cyan-400' : 'text-slate-400 dark:text-slate-500'
                     }`}
                   >
                     BIM Discipline
                   </span>
                   <span
-                    className={`font-mono-tech text-[10px] ${
+                    className={`font-mono-tech text-[9px] sm:text-[10px] shrink-0 ${
                       selected ? 'text-slate-300' : 'text-slate-400 dark:text-slate-500'
                     }`}
                   >
                     {pillar.services.length} {pillar.services.length === 1 ? 'Service' : 'Services'}
                   </span>
                 </div>
-                <div className="font-display text-sm sm:text-base font-semibold leading-snug">
+                <div className="font-display text-xs sm:text-base font-semibold leading-snug">
                   {pillar.pillarTitle}
                 </div>
               </button>
@@ -102,14 +102,14 @@ export function BIMServicesSection({ reducedMotion }) {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05070B]/85 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="font-mono-tech text-[10px] tracking-[0.18em] uppercase text-cyan-300 mb-1.5">
+                <div className="absolute bottom-3.5 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6">
+                  <div className="font-mono-tech text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.18em] uppercase text-cyan-300 mb-1 sm:mb-1.5">
                     {activeService.code} · {activeService.lod}
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  <h3 className="font-display text-lg sm:text-2xl lg:text-3xl font-semibold text-white leading-tight">
                     {activePillar.pillarTitle}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-xl font-light">
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-300 max-w-xl font-light line-clamp-2 sm:line-clamp-none">
                     {activePillar.tagline}
                   </p>
                 </div>
@@ -169,7 +169,7 @@ export function BIMServicesSection({ reducedMotion }) {
               </div>
 
               {/* Technical Spec Strip */}
-              <div className="grid grid-cols-3 gap-4 pt-5 border-t border-slate-900/10 dark:border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-900/10 dark:border-white/10">
                 <div>
                   <div className="flex items-center gap-1.5 font-mono-tech text-[9px] uppercase tracking-widest text-slate-400">
                     <ShieldCheck className="w-3.5 h-3.5 text-sky-600 dark:text-cyan-400" />

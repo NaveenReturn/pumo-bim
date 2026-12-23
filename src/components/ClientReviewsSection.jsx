@@ -22,11 +22,11 @@ export function ClientReviewsSection({ reducedMotion }) {
   return (
     <section
       id="reviews"
-      className="relative py-24 sm:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#F4F6FA] dark:bg-[#05070B] overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Header + Summary Trust Indicators */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-sky-700 dark:text-cyan-400 uppercase mb-3">
               <span className="w-6 h-px bg-sky-600 dark:bg-cyan-400" />
@@ -52,8 +52,8 @@ export function ClientReviewsSection({ reducedMotion }) {
         </div>
 
         {/* Featured Executive Review Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0B0F17] p-7 sm:p-11 shadow-[0_12px_36px_rgba(15,23,42,0.05)] dark:shadow-none flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0B0F17] p-5 sm:p-8 lg:p-11 shadow-[0_12px_36px_rgba(15,23,42,0.05)] dark:shadow-none flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -61,21 +61,21 @@ export function ClientReviewsSection({ reducedMotion }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reducedMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.25 }}
-                className="space-y-6"
+                className="space-y-5 sm:space-y-6"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <Quote className="w-6 h-6 text-sky-600 dark:text-cyan-400" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-400">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <Quote className="w-5 h-5 sm:w-6 sm:h-6 text-sky-600 dark:text-cyan-400 shrink-0" />
+                    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-cyan-400">
                       {current.projectType}
                     </span>
                   </div>
-                  <span className="px-3.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-xs font-semibold text-slate-800 dark:text-cyan-300">
+                  <span className="px-3 sm:px-3.5 py-1 rounded-full bg-slate-100 dark:bg-white/[0.06] text-[11px] sm:text-xs font-semibold text-slate-800 dark:text-cyan-300">
                     {current.impact}
                   </span>
                 </div>
 
-                <blockquote className="font-display text-xl sm:text-2xl lg:text-[1.65rem] font-medium text-slate-900 dark:text-white leading-relaxed tracking-[-0.015em]">
+                <blockquote className="font-display text-lg sm:text-2xl lg:text-[1.65rem] font-medium text-slate-900 dark:text-white leading-relaxed tracking-[-0.015em]">
                   &ldquo;{current.quote}&rdquo;
                 </blockquote>
 
@@ -120,8 +120,8 @@ export function ClientReviewsSection({ reducedMotion }) {
             </AnimatePresence>
           </div>
 
-          {/* Right 4 Cols: Selectable Executive Directory */}
-          <div className="lg:col-span-4 flex flex-col gap-2.5">
+          {/* Right 4 Cols: Selectable Executive Directory (Horizontal Swipe on Mobile, Vertical Stack on Desktop) */}
+          <div className="lg:col-span-4 flex flex-row overflow-x-auto no-scrollbar lg:flex-col gap-2.5 -mx-1 px-1 pb-1 lg:pb-0">
             {CLIENT_REVIEWS.map((rev, idx) => {
               const active = idx === activeIdx
               return (
@@ -129,7 +129,7 @@ export function ClientReviewsSection({ reducedMotion }) {
                   key={rev.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`text-left p-4 rounded-2xl transition-all cursor-pointer flex items-center gap-3.5 ${
+                  className={`shrink-0 min-w-[235px] sm:min-w-[260px] lg:min-w-0 text-left p-3.5 sm:p-4 rounded-2xl transition-all cursor-pointer flex items-center gap-3.5 ${
                     active
                       ? 'bg-slate-900 text-white dark:bg-white/[0.08] shadow-md dark:shadow-none'
                       : 'bg-white dark:bg-[#0B0F17] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'

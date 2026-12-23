@@ -72,9 +72,9 @@ export function Footer({ onNavigate }) {
 
   return (
     <footer className="relative bg-white dark:bg-[#04060A] border-t border-slate-900/8 dark:border-white/8 overflow-hidden transition-colors duration-300">
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-slate-900/10 dark:border-white/10">
-          <div className="lg:col-span-4 space-y-5">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-20 pb-10 sm:pb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-slate-900/10 dark:border-white/10">
+          <div className="col-span-2 lg:col-span-4 space-y-5">
             <StratumLogo />
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm font-light">
               International BIM &amp; MEP engineering consultancy delivering clash-free LOD 400–500
@@ -98,7 +98,7 @@ export function Footer({ onNavigate }) {
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-sky-700 dark:text-cyan-400 mb-4">
               Navigation
             </h4>
@@ -128,7 +128,7 @@ export function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-sky-700 dark:text-cyan-400 mb-4">
               BIM Services
             </h4>
@@ -147,7 +147,7 @@ export function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h4 className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-sky-700 dark:text-cyan-400 mb-4">
               MEP Services
             </h4>
@@ -166,7 +166,7 @@ export function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h4 className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-sky-700 dark:text-cyan-400 mb-4">
               Contact
             </h4>
@@ -187,7 +187,7 @@ export function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="font-mono-tech text-[11px] tracking-wider text-slate-500">
             © {CURRENT_YEAR} STRATUM BIM &amp; MEP ENGINEERING LTD. ALL RIGHTS RESERVED · ISO 19650
             CERTIFIED
